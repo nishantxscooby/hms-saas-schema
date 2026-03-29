@@ -1,0 +1,23 @@
+erDiagram
+  TENANT ||--o{ DEPARTMENT : owns
+  TENANT ||--o{ STAFF : employs
+  TENANT ||--o{ PATIENT : registers
+  TENANT ||--o{ ENCOUNTER : records
+  TENANT ||--o{ APPOINTMENT : schedules
+  TENANT ||--o{ SITE : publishes
+  PATIENT ||--o{ ENCOUNTER : has
+  PATIENT ||--o{ APPOINTMENT : books
+  PATIENT ||--o{ CLINICAL_NOTE : has
+  PATIENT ||--o{ PRESCRIPTION : receives
+  PATIENT ||--o{ LAB_ORDER : has
+  PATIENT ||--o{ IMAGING_ORDER : has
+  ENCOUNTER ||--o{ CLINICAL_NOTE : contains
+  ENCOUNTER ||--o{ ENCOUNTER_CHARGE_LINE : posts
+  ENCOUNTER ||--o{ INSURANCE_CLAIM : claims
+  STAFF ||--o{ TENANT_ROLE_ASSIGNMENT : receives
+  STAFF ||--o{ REFERRAL : directs
+  SITE ||--o{ PAGE : contains
+  SITE ||--o{ BLOG_POST : contains
+  SITE ||--o{ MEDIA_ASSET : uses
+  PAYER ||--o{ INSURANCE_CLAIM : receives
+  INVENTORY_ITEM ||--o{ STOCK_LOT : tracks

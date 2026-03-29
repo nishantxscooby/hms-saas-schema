@@ -1,0 +1,524 @@
+openapi: 3.1.0
+info:
+  title: Multi-Tenant HMS API
+  version: 1.0.0
+servers:
+  - url: https://api.example.com/v1
+security:
+  - bearerAuth: []
+paths:
+  /tenants/{tenantId}/patients:
+    parameters:
+      - $ref: "#/components/parameters/tenantId"
+    get:
+      operationId: listPatients
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Patient"
+    post:
+      operationId: createPatient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatientInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Patient"
+  /tenants/{tenantId}/patients/{patientId}:
+    parameters:
+      - $ref: "#/components/parameters/tenantId"
+      - $ref: "#/components/parameters/patientId"
+    get:
+      operationId: getPatient
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Patient"
+    patch:
+      operationId: updatePatient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatientPatch"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Patient"
+    delete:
+      operationId: deletePatient
+      responses:
+        "204":
+          description: No Content
+  /tenants/{tenantId}/appointments:
+    parameters:
+      - $ref: "#/components/parameters/tenantId"
+    get:
+      operationId: listAppointments
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Appointment"
+    post:
+      operationId: createAppointment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AppointmentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Appointment"
+  /tenants/{tenantId}/appointments/{appointmentId}:
+    parameters:
+      - $ref: "#/components/parameters/tenantId"
+      - $ref: "#/components/parameters/appointmentId"
+    get:
+      operationId: getAppointment
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Appointment"
+    patch:
+      operationId: updateAppointment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AppointmentPatch"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Appointment"
+    delete:
+      operationId: cancelAppointment
+      responses:
+        "204":
+          description: No Content
+  /tenants/{tenantId}/roles/assignments:
+    parameters:
+      - $ref: "#/components/parameters/tenantId"
+    get:
+      operationId: listRoleAssignments
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/TenantRoleAssignment"
+    post:
+      operationId: createRoleAssignment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TenantRoleAssignmentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TenantRoleAssignment"
+  /tenants/{tenantId}/roles/assignments/{assignmentId}:
+    parameters:
+      - $ref: "#/components/parameters/tenantId"
+      - $ref: "#/components/parameters/assignmentId"
+    patch:
+      operationId: updateRoleAssignment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TenantRoleAssignmentPatch"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TenantRoleAssignment"
+    delete:
+      operationId: revokeRoleAssignment
+      responses:
+        "204":
+          description: No Content
+  /tenants/{tenantId}/sites/{siteId}/pages:
+    parameters:
+      - $ref: "#/components/parameters/tenantId"
+      - $ref: "#/components/parameters/siteId"
+    get:
+      operationId: listPages
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Page"
+    post:
+      operationId: createPage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PageInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Page"
+  /tenants/{tenantId}/sites/{siteId}/pages/{pageId}:
+    parameters:
+      - $ref: "#/components/parameters/tenantId"
+      - $ref: "#/components/parameters/siteId"
+      - $ref: "#/components/parameters/pageId"
+    get:
+      operationId: getPage
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Page"
+    patch:
+      operationId: updatePage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PagePatch"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Page"
+    delete:
+      operationId: deletePage
+      responses:
+        "204":
+          description: No Content
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    tenantId:
+      name: tenantId
+      in: path
+      required: true
+      schema:
+        type: string
+    patientId:
+      name: patientId
+      in: path
+      required: true
+      schema:
+        type: string
+    appointmentId:
+      name: appointmentId
+      in: path
+      required: true
+      schema:
+        type: string
+    assignmentId:
+      name: assignmentId
+      in: path
+      required: true
+      schema:
+        type: string
+    siteId:
+      name: siteId
+      in: path
+      required: true
+      schema:
+        type: string
+    pageId:
+      name: pageId
+      in: path
+      required: true
+      schema:
+        type: string
+  schemas:
+    Patient:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        mrn:
+          type: string
+        givenName:
+          type: string
+        familyName:
+          type: string
+        birthDate:
+          type: string
+          format: date
+        preferredLanguage:
+          type: string
+    PatientInput:
+      type: object
+      additionalProperties: false
+      required:
+        - mrn
+        - givenName
+        - familyName
+        - birthDate
+      properties:
+        mrn:
+          type: string
+        givenName:
+          type: string
+        familyName:
+          type: string
+        birthDate:
+          type: string
+          format: date
+        preferredLanguage:
+          type: string
+    PatientPatch:
+      type: object
+      additionalProperties: false
+      properties:
+        givenName:
+          type: string
+        familyName:
+          type: string
+        preferredLanguage:
+          type: string
+    Appointment:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        patientId:
+          type: string
+        doctorId:
+          type: string
+        appointmentTypeId:
+          type: string
+        startAt:
+          type: string
+          format: date-time
+        endAt:
+          type: string
+          format: date-time
+        status:
+          type: string
+    AppointmentInput:
+      type: object
+      additionalProperties: false
+      required:
+        - patientId
+        - doctorId
+        - appointmentTypeId
+        - startAt
+        - endAt
+      properties:
+        patientId:
+          type: string
+        doctorId:
+          type: string
+        appointmentTypeId:
+          type: string
+        startAt:
+          type: string
+          format: date-time
+        endAt:
+          type: string
+          format: date-time
+        telehealthLink:
+          type: string
+    AppointmentPatch:
+      type: object
+      additionalProperties: false
+      properties:
+        startAt:
+          type: string
+          format: date-time
+        endAt:
+          type: string
+          format: date-time
+        status:
+          type: string
+    TenantRoleAssignment:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        role:
+          type: string
+        departmentIds:
+          type: array
+          items:
+            type: string
+        patientIds:
+          type: array
+          items:
+            type: string
+        effectiveFrom:
+          type: string
+          format: date-time
+        effectiveTo:
+          type: string
+          format: date-time
+    TenantRoleAssignmentInput:
+      type: object
+      additionalProperties: false
+      required:
+        - userId
+        - role
+        - effectiveFrom
+      properties:
+        userId:
+          type: string
+        role:
+          type: string
+        departmentIds:
+          type: array
+          items:
+            type: string
+        patientIds:
+          type: array
+          items:
+            type: string
+        effectiveFrom:
+          type: string
+          format: date-time
+    TenantRoleAssignmentPatch:
+      type: object
+      additionalProperties: false
+      properties:
+        effectiveTo:
+          type: string
+          format: date-time
+        departmentIds:
+          type: array
+          items:
+            type: string
+        patientIds:
+          type: array
+          items:
+            type: string
+    Page:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        slug:
+          type: string
+        locale:
+          type: string
+        version:
+          type: integer
+        publishStatus:
+          type: string
+        blocks:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+    PageInput:
+      type: object
+      additionalProperties: false
+      required:
+        - slug
+        - locale
+      properties:
+        slug:
+          type: string
+        locale:
+          type: string
+        parentPageId:
+          type: string
+        publishStatus:
+          type: string
+        blocks:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+    PagePatch:
+      type: object
+      additionalProperties: false
+      properties:
+        publishStatus:
+          type: string
+        scheduledPublishAt:
+          type: string
+          format: date-time
+        blocks:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
